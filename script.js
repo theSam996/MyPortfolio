@@ -430,3 +430,45 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
+
+// Contact Form Handling
+document.addEventListener('DOMContentLoaded', () => {
+    const form = document.querySelector('.contact-form');
+    const successMessage = document.querySelector('.success-message');
+    const submitBtn = document.querySelector('.btn-submit');
+
+    if (form && successMessage && submitBtn) {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const originalBtnText = submitBtn.innerText;
+            submitBtn.innerText = 'Sending...';
+            submitBtn.disabled = true;
+
+            const formData = new FormData(form);
+
+            fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            })
+                .then(response => {
+                    if (response.ok) {
+                        form.style.display = 'none';
+                        successMessage.style.display = 'flex';
+                        form.reset();
+                    } else {
+                        alert("Oops! There was a problem submitting your form");
+                        submitBtn.innerText = originalBtnText;
+                        submitBtn.disabled = false;
+                    }
+                })
+                .catch(error => {
+                    alert("Oops! There was a problem submitting your form");
+                    submitBtn.innerText = originalBtnText;
+                    submitBtn.disabled = false;
+                });
+        });
+    }
+});

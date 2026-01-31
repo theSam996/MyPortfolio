@@ -179,6 +179,8 @@ button {
     gap: 12px;
     font-weight: 600;
     font-size: 1.1rem;
+    min-width: 160px;
+    /* Prevent jitter during text scramble */
 }
 
 .nav-name {
@@ -1037,17 +1039,59 @@ button {
 
 .full-width {
     width: 100%;
-    margin-top: 1rem;
-    padding: 1rem;
-    background: #8b5cf6;
-    /* Purple from screenshot */
-    background: linear-gradient(135deg, #7c3aed, #6d28d9);
-    border: none;
-    font-size: 1.1rem;
 }
 
-.full-width:hover {
+.success-message {
+    margin-top: 1rem;
+    background: rgba(46, 213, 115, 0.1);
+    border: 1px solid rgba(46, 213, 115, 0.3);
+    color: #2ed573;
+    padding: 1rem;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: fadeIn 0.5s ease;
+}
+
+.success-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(46, 213, 115, 0.2);
+    padding: 6px;
+    border-radius: 50%;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+.btn-submit {
+    width: 100%;
+    margin-top: 1rem;
+    padding: 1rem;
     background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+    /* Purple */
+    border: none;
+    font-size: 1.1rem;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-submit:hover {
+    background: linear-gradient(135deg, #7c3aed, #6d28d9);
     transform: translateY(-2px);
     box-shadow: 0 4px 20px rgba(124, 58, 237, 0.4);
 }
